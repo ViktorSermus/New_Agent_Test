@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Выгрузка графика НВФ в Excel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.75rem 1.75rem 1.5rem;
+    }
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+      color: #1a1a2e;
+    }
+    .sub {
+      font-size: .875rem;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+      line-height: 1.45;
+    }
+    label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: .35rem;
+    }
+    .row { margin-bottom: 1rem; }
+    input[type="date"],
+    input[type="text"] {
+      width: 100%;
+      padding: .55rem .65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,.2);
+    }
+    button {
+      width: 100%;
+      margin-top: .5rem;
+      padding: .7rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .hint {
+      font-size: .75rem;
+      color: #94a3b8;
+      margin-top: .35rem;
+    }
+    .flash {
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: .6rem .75rem;
+      border-radius: 8px;
+      font-size: .875rem;
+      margin-bottom: 1rem;
+    }
+    .optional { font-weight: normal; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>График НВФ → Excel</h1>
+    <p class="sub">Укажите период для календаря в таблице. Файл с данными по умолчанию берётся из проекта.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="flash">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="/">
+      <div class="row">
+        <label for="date_from">Дата «с»</label>
+        <input type="date" id="date_from" name="date_from" required>
+      </div>
+      <div class="row">
+        <label for="date_to">Дата «по»</label>
+        <input type="date" id="date_to" name="date_to" required>
+      </div>
+      <div class="row">
+        <label for="json_path">Путь к JSON <span class="optional">(необязательно)</span></label>
+        <input type="text" id="json_path" name="json_path" placeholder="{{ default_json }}" autocomplete="off">
+        <p class="hint">Оставьте пустым, чтобы использовать файл по умолчанию.</p>
+      </div>
+      <button type="submit">Скачать Excel</button>
+    </form>
+  </div>
+</body>
+</html>
